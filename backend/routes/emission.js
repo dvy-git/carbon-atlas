@@ -1,26 +1,22 @@
-const express = require("express");
-const router = express.Router();
-
+const router = require("express").Router();
 const Emission = require("../models/Emission");
-const Company = require("../models/Company");
 
-// ✅ Test route (optional)
-router.get("/", (req, res) => {
-  res.send("Emission route working");
-});
-
-// ✅ Actual logic
 router.post("/add", async (req, res) => {
-  const { companyId, amount } = req.body;
+  try {
+    const newEmission = new Emission({
+      electricity: req.body.electricity,
+      fuel: req.body.fuel,
+      employees: req.body.employees,
+      transport: req.body.transport,
+      totalEmission: req.body.totalEmission
+    });
 
-  const emission = new Emission({ companyId, amount });
-  await emission.save();
-
-  await Company.findByIdAndUpdate(companyId, {
-    $inc: { credits: -amount }
-  });
-
-  res.json("Emission added & credits updated");
+    const saved = await newEmission.save();
+    res.json(saved);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: err.message });
+  }
 });
 
 module.exports = router;

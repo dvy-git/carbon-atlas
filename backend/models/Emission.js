@@ -1,9 +1,11 @@
 const mongoose = require("mongoose");
 
 const EmissionSchema = new mongoose.Schema({
-  companyId: String,
-  amount: Number,
-  date: { type: Date, default: Date.now }
+  electricity: Number,
+  fuel: Number,
+  employees: Number,
+  transport: Number,
+  totalEmission: Number
 });
 
 module.exports = mongoose.model("Emission", EmissionSchema);

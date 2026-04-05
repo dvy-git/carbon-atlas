@@ -10,135 +10,55 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
 body{background:#f4f7f6;color:#1f2937;}
 
-a, button, .card, .kpi, input{transition: all 0.25s ease;}
-
 nav{
-  width:100%;
   display:flex;
   justify-content:space-between;
-  align-items:center;
   padding:20px 6%;
   background:white;
-  box-shadow:0 2px 12px rgba(0,0,0,0.06);
 }
-nav h2{color:#0b6e4f;font-weight:700;}
-nav ul{display:flex;gap:30px;list-style:none;}
-nav a{text-decoration:none;color:#374151;font-weight:500;}
-nav a:hover{color:#0b6e4f;}
-
-.hero{
-  width:100%;
-  padding:90px 6%;
-  background:linear-gradient(135deg,#e6f4ef,#ffffff);
-}
-.hero h1{
-  font-size:52px;
-  max-width:750px;
-  line-height:1.2;
-}
-.hero span{color:#0b6e4f;}
-.hero p{
-  margin-top:20px;
-  font-size:18px;
-  color:#6b7280;
-  max-width:600px;
-}
-
-.kpis{
-  margin-top:40px;
-  display:flex;
-  gap:20px;
-  flex-wrap:wrap;
-}
-.kpi{
-  background:white;
-  padding:20px 30px;
-  border-radius:12px;
-  box-shadow:0 8px 20px rgba(0,0,0,0.05);
-}
-.kpi:hover{
-  transform:translateY(-4px);
-  box-shadow:0 12px 25px rgba(0,0,0,0.08);
-}
-.kpi h3{font-size:13px;color:#6b7280;}
-.kpi div{margin-top:6px;font-weight:700;color:#0b6e4f;}
+nav h2{color:#0b6e4f;}
 
 .calculator{
-  width:100%;
-  padding:70px 6%;
-}
-.calculator h2{
-  font-size:28px;
-  margin-bottom:25px;
+  padding:60px 6%;
 }
 
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
   gap:20px;
-  margin-bottom:20px;
 }
 
 input{
-  padding:14px;
-  border-radius:10px;
-  border:1px solid #e5e7eb;
-  font-size:14px;
-}
-input:focus{
-  border-color:#0b6e4f;
-  outline:none;
-  box-shadow:0 0 0 3px rgba(11,110,79,0.15);
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ddd;
 }
 
 button{
-  padding:15px 26px;
+  margin-top:20px;
+  padding:14px 20px;
   background:#0b6e4f;
-  border:none;
   color:white;
-  border-radius:10px;
+  border:none;
+  border-radius:8px;
   cursor:pointer;
-  font-weight:600;
-}
-button:hover{
-  background:#09543c;
-  transform:translateY(-2px);
-  box-shadow:0 8px 18px rgba(11,110,79,0.25);
 }
 
 .results{
-  width:100%;
-  padding:20px 6% 80px 6%;
   display:flex;
   gap:20px;
-  flex-wrap:wrap;
-}
-.card{
-  flex:1;
-  min-width:250px;
-  background:white;
-  padding:30px;
-  border-radius:12px;
-  box-shadow:0 8px 20px rgba(0,0,0,0.05);
-}
-.card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 12px 25px rgba(0,0,0,0.08);
-}
-.card h3{color:#6b7280;font-size:14px;}
-.big{
-  margin-top:10px;
-  font-size:30px;
-  font-weight:700;
-  color:#0b6e4f;
+  padding:40px 6%;
 }
 
-footer{
-  width:100%;
-  padding:30px;
-  text-align:center;
+.card{
   background:white;
-  color:#6b7280;
+  padding:20px;
+  border-radius:10px;
+}
+
+.big{
+  font-size:24px;
+  color:#0b6e4f;
 }
 </style>
 </head>
@@ -147,32 +67,7 @@ footer{
 
 <nav>
   <h2>CarbonAtlas</h2>
-  <ul>
-    <li><a href="#">Calculator</a></li>
-    <li><a href="#">Compare</a></li>
-    <li><a href="#">Reports</a></li>
-  </ul>
 </nav>
-
-<section class="hero">
-  <h1>Enterprise Carbon Accounting <span>Made Simple</span></h1>
-  <p>Measure emissions, benchmark performance, and visualize your environmental impact with data-driven intelligence.</p>
-
-  <div class="kpis">
-    <div class="kpi">
-      <h3>Companies Supported</h3>
-      <div>500+</div>
-    </div>
-    <div class="kpi">
-      <h3>Emission Models</h3>
-      <div>120+</div>
-    </div>
-    <div class="kpi">
-      <h3>Reporting Ready</h3>
-      <div>ESG / BRSR</div>
-    </div>
-  </div>
-</section>
 
 <section class="calculator">
   <h2>Enter Company Activity Data</h2>
@@ -190,23 +85,19 @@ footer{
 <section class="results">
   <div class="card">
     <h3>Total Emission</h3>
-    <div class="big" id="total">-- tCO₂</div>
+    <div class="big" id="total">--</div>
   </div>
 
   <div class="card">
     <h3>Per Employee</h3>
-    <div class="big" id="perEmployee">-- tCO₂</div>
+    <div class="big" id="perEmployee">--</div>
   </div>
 
   <div class="card">
     <h3>2030 Projection</h3>
-    <div class="big" id="projection">-- tCO₂</div>
+    <div class="big" id="projection">--</div>
   </div>
 </section>
-
-<footer>
-  © 2026 CarbonAtlas – Climate Intelligence Platform
-</footer>
 
 <script>
 function calculate(){
@@ -225,6 +116,24 @@ function calculate(){
   document.getElementById("total").innerText = totalTonnes.toFixed(2) + " tCO₂";
   document.getElementById("perEmployee").innerText = perEmployee.toFixed(2) + " tCO₂";
   document.getElementById("projection").innerText = projection.toFixed(2) + " tCO₂";
+
+  // ✅ CORRECT BACKEND CONNECTION
+  fetch("https://carbon-atlas.onrender.com/emission/add", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      electricity,
+      fuel,
+      employees,
+      transport,
+      totalEmission: totalTonnes
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log("Saved:", data))
+  .catch(err => console.log("Error:", err));
 }
 </script>
 
